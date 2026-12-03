@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xbox-fort-redeem"
+version = "0.2.0"
+description = "Redeem purchased Xbox Fortnite rewards through Epic's API, without an Xbox console or a Fortnite launch."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "vynxc" }]
+keywords = ["fortnite", "xbox", "epic-games", "redeem", "api"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/vynxc/xbox-fort-redeem"
+Issues = "https://github.com/vynxc/xbox-fort-redeem/issues"
+
+[project.scripts]
+xredeem = "xredeem.cli:main"
+
+[tool.setuptools]
+packages = ["xredeem"]

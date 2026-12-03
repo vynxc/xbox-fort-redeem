@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Secret guard
+        run: |
+          if git ls-files | grep -E '(^|/)(session|deviceAuth)[^/]*\.json$|^responses/|(^|/)\.env$'; then
+            echo "Credential-bearing file is tracked"; exit 1
+          fi
+          if git grep -nE 'eg1~[A-Za-z0-9._-]{30,}|M\.C5[0-9A-Za-z_]{6,}\.[0-9A-Za-z_.!*+-]{60,}|XBL3\.0 x=[0-9A-Za-z_-]{6,};[A-Za-z0-9+/=._!*$%-]{100,}'; then
+            echo "Token-like value found in tracked files"; exit 1
+          fi
+          echo "No credential patterns found"
